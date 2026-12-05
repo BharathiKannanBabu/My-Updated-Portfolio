@@ -1,127 +1,260 @@
-import { ArrowDown, Github, Linkedin, Mail, FileText } from "lucide-react";
-import heroImage from "../assets/heroImage.png";
+import {
+  ArrowDown,
+  ArrowRight,
+  Download,
+  Github,
+  Linkedin,
+  Mail,
+  Sparkles,
+} from "lucide-react";
+import { motion } from "framer-motion";
 import { Typewriter } from "react-simple-typewriter";
-import resume from "../assets/files/Bharathi Kannan_Full-Stack-Developer_Resume.pdf";
+import heroImage from "../assets/heroImage.png";
+import resume from "../assets/files/Bharathi_Kannan_MERN_Stack_Developer_Resume.pdf";
 
+const socialLinks = [
+  {
+    name: "GitHub",
+    href: "https://github.com/BharathiKannanBabu",
+    icon: Github,
+    external: true,
+  },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/bharathi-kannan-b-121b45249/",
+    icon: Linkedin,
+    external: true,
+  },
+  {
+    name: "Email",
+    href: "mailto:bbharathikannan2055@gmail.com",
+    icon: Mail,
+    external: false,
+  },
+];
+
+/**
+ * Apple Liquid Glass Hero Section with animated typography, CTA buttons, and layered profile card.
+ */
 const HeroSection = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col md:flex-row items-center justify-center px-4 py-20"
+      className="relative min-h-screen flex items-center justify-center px-4 pt-28 pb-20 overflow-hidden"
     >
-      <div className="container mx-auto max-w-5xl flex flex-col md:flex-row items-center justify-between gap-12">
-        {/* Left Side — Text Content */}
-        <div className="w-full md:w-1/2 text-center md:text-left z-10 space-y-6">
-          <h1 className="text-3xl md:text-5xl font-bold tracking-tight leading-tight">
-            <span className="opacity-0 animate-fade-in">Hi, I'm</span>
-            <span className="text-primary opacity-0 animate-fade-in-delay-1">
-              {" "}
-              Bharathi
-            </span>
-            <span className="text-gradient ml-2 opacity-0 animate-fade-in-delay-2">
-              {" "}
-              Kannan
-            </span>
-          </h1>
+      {/* Subtle floating glass orbs */}
+      <motion.div
+        aria-hidden="true"
+        animate={{ y: [0, -14, 0], x: [0, 8, 0] }}
+        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+        className="hidden lg:block absolute top-32 left-[8%] h-20 w-20 rounded-full liquid-glass opacity-60 pointer-events-none"
+      />
+      <motion.div
+        aria-hidden="true"
+        animate={{ y: [0, 16, 0], x: [0, -10, 0] }}
+        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+        className="hidden lg:block absolute bottom-28 right-[7%] h-14 w-14 rounded-2xl rotate-12 liquid-glass opacity-55 pointer-events-none"
+      />
 
-          {/* ✅ Typing Animation for Roles */}
-          <h2 className="text-xl md:text-2xl font-semibold text-primary mt-2 opacity-0 animate-fade-in-delay-3">
-            <Typewriter
-              words={[
-                "Full Stack Developer",
-                "Web Developer",
-                "Application Developer",
-                "Software Developer",
-                "MERN Stack Developer",
-              ]}
-              loop={0}
-              cursor
-              cursorStyle="|"
-              typeSpeed={80}
-              deleteSpeed={50}
-              delaySpeed={1500}
-            />
-          </h2>
+      <div className="container mx-auto max-w-6xl relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left Content */}
+          <div className="lg:col-span-7 text-center lg:text-left space-y-6">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full liquid-glass-pill text-xs sm:text-sm font-medium text-foreground/90"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              </span>
+              <span>
+                Full Stack &amp; MERN Stack Developer • 3+ Years Experience
+              </span>
+            </motion.div>
 
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto md:mx-0 opacity-0 animate-fade-in-delay-3">
-            I’m a <strong>Full Stack Developer</strong> specializing in the{" "}
-            <strong>MERN stack</strong> — MongoDB, Express.js, React, and
-            Node.js. With <strong>3 years of hands-on experience</strong>, I
-            build <strong>modern, scalable web applications</strong> with{" "}
-            <strong>responsive user interfaces</strong>,{" "}
-            <strong>robust REST APIs</strong>,{" "}
-            <strong>secure authentication</strong>, and{" "}
-            <strong>efficient database solutions</strong>. I focus on writing{" "}
-            <strong>clean, maintainable code</strong> and creating reliable
-            digital experiences that solve real-world problems.
-          </p>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.6,
+                delay: 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]"
+            >
+              Hi, I&apos;m{" "}
+              <span className="liquid-text-gradient block sm:inline">
+                Bharathi Kannan
+              </span>
+            </motion.h1>
 
-          {/* Buttons + Social Links */}
-          <div className="pt-4 opacity-0 animate-fade-in-delay-4 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
-            {/* View My Work Button */}
-            <a href="#projects" className="cosmic-button">
-              View My Work
-            </a>
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.6,
+                delay: 0.2,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="text-xl sm:text-2xl font-semibold text-primary min-h-[2rem]"
+            >
+              <Typewriter
+                words={[
+                  "Full Stack Developer",
+                  "MERN Stack Developer",
+                  "Web Developer",
+                  "Application Developer",
+                  "Software Developer",
+                ]}
+                loop={0}
+                cursor
+                cursorStyle="|"
+                typeSpeed={75}
+                deleteSpeed={45}
+                delaySpeed={1600}
+              />
+            </motion.div>
 
-            {/* Social Links */}
-            <div className="flex items-center gap-4 mt-3 sm:mt-0">
-              <a
-                href="https://github.com/BharathiKannanBabu"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-full border border-primary hover:bg-primary hover:text-white text-primary transition-all duration-300"
-                title="GitHub"
-              >
-                <Github className="w-5 h-5" />
-              </a>
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.6,
+                delay: 0.3,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto lg:mx-0 leading-relaxed"
+            >
+              I&apos;m a{" "}
+              <strong className="text-foreground font-semibold">
+                Full Stack Developer
+              </strong>{" "}
+              specializing in the{" "}
+              <strong className="text-foreground font-semibold">
+                MERN stack
+              </strong>{" "}
+              — MongoDB, Express.js, React, and Node.js. With{" "}
+              <strong className="text-foreground font-semibold">
+                3+ years of hands-on experience
+              </strong>
+              , I build modern, scalable web applications with responsive user
+              interfaces, robust REST APIs, secure authentication, and efficient
+              database solutions.
+            </motion.p>
 
-              <a
-                href="https://www.linkedin.com/in/bharathi-kannan-b-121b45249/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-full border border-primary hover:bg-primary hover:text-white text-primary transition-all duration-300"
-                title="LinkedIn"
-              >
-                <Linkedin className="w-5 h-5" />
-              </a>
-
-              <a
-                href="mailto:bbharathikannan2055@gmail.com"
-                className="p-2 rounded-full border border-primary hover:bg-primary hover:text-white text-primary transition-all duration-300"
-                title="Mail"
-              >
-                <Mail className="w-5 h-5" />
+            {/* Primary CTA Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.6,
+                delay: 0.4,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4"
+            >
+              <a href="#projects" className="liquid-btn-primary">
+                <span>View My Work</span>
+                <ArrowRight className="h-4 w-4" />
               </a>
 
               <a
                 href={resume}
-                download="Bharathi Kannan-Full_Stack_DEveloper-Resume"
-                className="p-2 rounded-full border border-primary hover:bg-primary hover:text-white text-primary transition-all duration-300"
-                title="Resume"
+                download="Bharathi_Kannan_MERN_Stack_Developer_Resume.pdf"
+                className="liquid-btn-glass"
               >
-                <FileText className="w-5 h-5" />
+                <Download className="h-4 w-4 text-primary" />
+                <span>Download Resume</span>
               </a>
-            </div>
-          </div>
-        </div>
+            </motion.div>
 
-        {/* Right Side — Profile Image */}
-        <div className="w-full md:w-1/2 flex justify-center md:justify-end z-10 animate-fade-in-delay-1">
-          <div className="relative w-[300px] h-[350px] md:w-[350px] md:h-[420px] overflow-hidden rounded-xl border-2 border-primary shadow-[0_0_25px_rgba(99,102,241,0.5)] animate-fade-in-delay-1">
-            <img
-              src={heroImage}
-              alt="Bharathi Kannan"
-              className="w-full h-full object-cover"
-            />
+            {/* Social Links */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.6,
+                delay: 0.5,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="pt-2 flex items-center justify-center lg:justify-start gap-3"
+            >
+              <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground mr-1">
+                Connect
+              </span>
+              {socialLinks.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <motion.a
+                    key={social.name}
+                    href={social.href}
+                    target={social.external ? "_blank" : undefined}
+                    rel={social.external ? "noopener noreferrer" : undefined}
+                    aria-label={social.name}
+                    title={social.name}
+                    whileHover={{ y: -3, scale: 1.06 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="flex h-10 w-10 items-center justify-center rounded-full liquid-glass-pill text-foreground/85 hover:text-primary hover:border-primary/40 transition-colors"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </motion.a>
+                );
+              })}
+            </motion.div>
           </div>
+
+          {/* Right Layered Glass Profile Card */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
+          >
+            <div className="relative w-[290px] sm:w-[340px]">
+              {/* Glow behind frame */}
+              <div
+                aria-hidden="true"
+                className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-tr from-indigo-500/30 via-purple-500/20 to-cyan-500/30 blur-2xl opacity-75"
+              />
+
+              {/* Main Glass Frame */}
+              <div className="relative liquid-glass-elevated rounded-[2rem] p-3">
+                <div className="relative h-[340px] sm:h-[400px] w-full overflow-hidden rounded-[1.5rem]">
+                  <img
+                    src={heroImage}
+                    alt="Bharathi Kannan — Full Stack Developer"
+                    className="w-full h-full object-cover object-top"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-white/10 pointer-events-none" />
+                </div>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
 
       {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center animate-bounce">
-        <span className="text-sm text-muted-foreground mb-2">Scroll</span>
-        <ArrowDown className="h-5 w-5 text-primary" />
-      </div>
+      <motion.a
+        href="#about"
+        aria-label="Scroll to About section"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.9 }}
+        className="hidden sm:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-1.5 text-muted-foreground hover:text-primary transition-colors"
+      >
+        <span className="text-[11px] font-medium uppercase tracking-widest">
+          Scroll
+        </span>
+        <motion.span
+          animate={{ y: [0, 5, 0] }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <ArrowDown className="h-4 w-4 text-primary" />
+        </motion.span>
+      </motion.a>
     </section>
   );
 };
