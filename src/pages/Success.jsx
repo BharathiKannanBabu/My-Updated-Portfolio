@@ -5,7 +5,7 @@ import LiquidBackground from "../components/LiquidBackground";
 
 const Success = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center bg-background text-foreground px-4 overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center text-foreground px-4 overflow-hidden">
       <LiquidBackground />
 
       <motion.div
@@ -14,11 +14,11 @@ const Success = () => {
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 max-w-md w-full liquid-glass-elevated rounded-3xl p-8 sm:p-10 text-center"
       >
-        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl icon-badge-secondary">
           <CheckCircle className="w-9 h-9" />
         </div>
 
-        <h1 className="text-2xl sm:text-3xl font-extrabold mb-3">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-heading mb-3">
           Message Sent <span className="liquid-text-gradient">Successfully!</span>
         </h1>
 

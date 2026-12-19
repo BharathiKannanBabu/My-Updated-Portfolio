@@ -137,7 +137,7 @@ const ContactSection = () => {
           className="text-center mb-14"
         >
           <span className="section-badge">Contact</span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-heading">
             Get In <span className="liquid-text-gradient">Touch</span>
           </h2>
           <p className="text-muted-foreground mt-3 max-w-2xl mx-auto text-sm sm:text-base">
@@ -165,7 +165,7 @@ const ContactSection = () => {
                   const Icon = item.icon;
                   return (
                     <div key={item.label} className="flex items-start gap-4">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-primary border border-primary/20">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl icon-badge-primary">
                         <Icon className="h-5 w-5" />
                       </div>
                       <div className="min-w-0">
@@ -190,7 +190,7 @@ const ContactSection = () => {
                 })}
               </div>
 
-              <div className="pt-4 border-t border-border/60">
+              <div className="pt-4 border-t" style={{ borderColor: "var(--divider-color)" }}>
                 <h4 className="text-sm font-semibold text-foreground mb-4">
                   Connect With Me
                 </h4>
@@ -205,9 +205,9 @@ const ContactSection = () => {
                         rel="noopener noreferrer"
                         aria-label={social.name}
                         title={social.name}
-                        whileHover={{ y: -3, scale: 1.05 }}
+                        whileHover={{ y: -2, scale: 1.04 }}
                         whileTap={{ scale: 0.95 }}
-                        className="flex h-11 w-11 items-center justify-center rounded-2xl liquid-glass-pill text-foreground/85 hover:text-primary hover:border-primary/40 transition-colors"
+                        className="flex h-11 w-11 items-center justify-center rounded-2xl liquid-glass-pill text-heading/85 hover:text-primary hover:border-primary/40 transition-colors"
                       >
                         <Icon className="h-5 w-5" />
                       </motion.a>
@@ -247,13 +247,12 @@ const ContactSection = () => {
                       required
                       placeholder="Bharathi Kannan"
                       className={cn(
-                        "w-full px-4 py-3 rounded-2xl liquid-glass-pill text-foreground placeholder:text-muted-foreground/70",
-                        "focus:outline-none focus:ring-2 focus:ring-primary/60 transition-all",
-                        errors.name && "border-red-500/70 focus:ring-red-500/50"
+                        "w-full px-4 py-3 rounded-2xl liquid-input",
+                        errors.name && "liquid-input-error"
                       )}
                     />
                     {errors.name && (
-                      <p className="text-xs text-red-400 mt-1.5">
+                      <p className="text-xs text-rose-600 dark:text-rose-400 mt-1.5">
                         {errors.name}
                       </p>
                     )}
@@ -273,14 +272,12 @@ const ContactSection = () => {
                       required
                       placeholder="you@example.com"
                       className={cn(
-                        "w-full px-4 py-3 rounded-2xl liquid-glass-pill text-foreground placeholder:text-muted-foreground/70",
-                        "focus:outline-none focus:ring-2 focus:ring-primary/60 transition-all",
-                        errors.email &&
-                          "border-red-500/70 focus:ring-red-500/50"
+                        "w-full px-4 py-3 rounded-2xl liquid-input",
+                        errors.email && "liquid-input-error"
                       )}
                     />
                     {errors.email && (
-                      <p className="text-xs text-red-400 mt-1.5">
+                      <p className="text-xs text-rose-600 dark:text-rose-400 mt-1.5">
                         {errors.email}
                       </p>
                     )}
@@ -301,14 +298,12 @@ const ContactSection = () => {
                     required
                     placeholder="Project inquiry or collaboration"
                     className={cn(
-                      "w-full px-4 py-3 rounded-2xl liquid-glass-pill text-foreground placeholder:text-muted-foreground/70",
-                      "focus:outline-none focus:ring-2 focus:ring-primary/60 transition-all",
-                      errors.subject &&
-                        "border-red-500/70 focus:ring-red-500/50"
+                      "w-full px-4 py-3 rounded-2xl liquid-input",
+                      errors.subject && "liquid-input-error"
                     )}
                   />
                   {errors.subject && (
-                    <p className="text-xs text-red-400 mt-1.5">
+                    <p className="text-xs text-rose-600 dark:text-rose-400 mt-1.5">
                       {errors.subject}
                     </p>
                   )}
@@ -328,14 +323,12 @@ const ContactSection = () => {
                     required
                     placeholder="Hello, I'd like to talk about..."
                     className={cn(
-                      "w-full px-4 py-3 rounded-2xl liquid-glass-pill text-foreground placeholder:text-muted-foreground/70 resize-none",
-                      "focus:outline-none focus:ring-2 focus:ring-primary/60 transition-all",
-                      errors.message &&
-                        "border-red-500/70 focus:ring-red-500/50"
+                      "w-full px-4 py-3 rounded-2xl liquid-input resize-none",
+                      errors.message && "liquid-input-error"
                     )}
                   />
                   {errors.message && (
-                    <p className="text-xs text-red-400 mt-1.5">
+                    <p className="text-xs text-rose-600 dark:text-rose-400 mt-1.5">
                       {errors.message}
                     </p>
                   )}

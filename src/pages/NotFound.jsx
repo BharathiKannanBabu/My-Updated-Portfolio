@@ -5,7 +5,7 @@ import LiquidBackground from "../components/LiquidBackground";
 
 const NotFound = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center bg-background text-foreground px-4 overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center text-foreground px-4 overflow-hidden">
       <LiquidBackground />
 
       <motion.div
@@ -17,7 +17,7 @@ const NotFound = () => {
         <h1 className="text-6xl font-extrabold mb-3 liquid-text-gradient">
           404
         </h1>
-        <h2 className="text-2xl font-bold mb-2">Page Not Found</h2>
+        <h2 className="text-2xl font-bold text-heading mb-2">Page Not Found</h2>
         <p className="text-sm sm:text-base text-muted-foreground mb-8 leading-relaxed">
           Oops! The page you&apos;re looking for doesn&apos;t exist or has been
           moved.

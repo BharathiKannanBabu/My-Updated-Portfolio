@@ -50,8 +50,8 @@ const ProjectCard = ({ project, index }) => {
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
     setTilt({
-      rotateX: -y * 7,
-      rotateY: x * 7,
+      rotateX: -y * 4.5,
+      rotateY: x * 4.5,
     });
   };
 
@@ -76,14 +76,17 @@ const ProjectCard = ({ project, index }) => {
     >
       <div>
         {/* Preview Image */}
-        <div className="relative h-52 overflow-hidden bg-secondary/40">
+        <div className="relative h-52 overflow-hidden bg-secondary">
           <img
             src={project.image}
             alt={project.title}
             loading="lazy"
             className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent opacity-70 group-hover:opacity-50 transition-opacity" />
+          <div
+            className="absolute inset-0 opacity-85 group-hover:opacity-65 transition-opacity duration-300 pointer-events-none"
+            style={{ background: "var(--image-overlay)" }}
+          />
         </div>
 
         {/* Content */}
@@ -99,7 +102,7 @@ const ProjectCard = ({ project, index }) => {
             ))}
           </div>
 
-          <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+          <h3 className="text-xl font-bold text-heading mb-2 group-hover:text-primary transition-colors">
             {project.title}
           </h3>
 
@@ -153,7 +156,7 @@ const ProjectsSection = () => {
           className="text-center mb-14"
         >
           <span className="section-badge">Selected Work</span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-heading">
             Featured <span className="liquid-text-gradient">Projects</span>
           </h2>
           <p className="text-muted-foreground mt-3 max-w-2xl mx-auto text-sm sm:text-base">

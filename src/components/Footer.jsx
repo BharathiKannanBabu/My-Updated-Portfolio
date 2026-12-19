@@ -10,7 +10,7 @@ const Footer = () => {
         <div className="liquid-glass rounded-3xl px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground text-center sm:text-left">
             &copy; {new Date().getFullYear()}{" "}
-            <span className="font-semibold text-foreground">
+            <span className="font-semibold text-heading">
               Bharathi Kannan
             </span>
             . All rights reserved.
@@ -20,7 +20,7 @@ const Footer = () => {
             href="#hero"
             aria-label="Back to top"
             title="Back to top"
-            className="flex h-10 w-10 items-center justify-center rounded-full liquid-glass-pill text-primary hover:scale-105 transition-transform"
+            className="flex h-10 w-10 items-center justify-center rounded-full liquid-glass-pill text-primary hover:border-primary/40 hover:-translate-y-0.5 transition-all duration-200"
           >
             <ArrowUp className="h-4 w-4" />
           </a>

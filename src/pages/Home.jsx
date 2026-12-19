@@ -10,7 +10,7 @@ import Footer from "../components/Footer";
 
 const Home = () => {
   return (
-    <div className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="relative min-h-screen text-foreground overflow-x-hidden">
       <LiquidBackground />
       <Navbar />
       <main>

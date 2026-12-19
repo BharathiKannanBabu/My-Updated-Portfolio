@@ -23,11 +23,11 @@ export const ThemeProvider = ({ children }) => {
     if (isDarkMode) {
       root.classList.add("dark");
       localStorage.setItem("theme", "dark");
-      if (themeColorMeta) themeColorMeta.setAttribute("content", "#070912");
+      if (themeColorMeta) themeColorMeta.setAttribute("content", "#080D1A");
     } else {
       root.classList.remove("dark");
       localStorage.setItem("theme", "light");
-      if (themeColorMeta) themeColorMeta.setAttribute("content", "#f5f7fb");
+      if (themeColorMeta) themeColorMeta.setAttribute("content", "#F8FAFF");
     }
   }, [isDarkMode]);
 

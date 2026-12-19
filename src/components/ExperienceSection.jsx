@@ -65,7 +65,7 @@ const ExperienceSection = () => {
           className="text-center mb-14"
         >
           <span className="section-badge">Career Journey</span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-heading">
             Professional <span className="liquid-text-gradient">Experience</span>
           </h2>
           <p className="text-muted-foreground mt-3 max-w-xl mx-auto text-sm sm:text-base">
@@ -76,10 +76,11 @@ const ExperienceSection = () => {
 
         {/* Vertical Timeline */}
         <div className="relative pl-6 sm:pl-10 space-y-10">
-          {/* Animated vertical line */}
+          {/* Subtle vertical timeline line */}
           <div
             aria-hidden="true"
-            className="absolute left-2.5 sm:left-4 top-2 bottom-2 w-0.5 bg-gradient-to-b from-indigo-500 via-violet-500 to-cyan-500/30 rounded-full"
+            className="absolute left-2.5 sm:left-4 top-2 bottom-2 w-0.5 rounded-full"
+            style={{ background: "var(--timeline-gradient)" }}
           />
 
           {experiences.map((item, idx) => {
@@ -94,7 +95,10 @@ const ExperienceSection = () => {
                 className="relative"
               >
                 {/* Timeline Node */}
-                <span className="absolute -left-6 sm:-left-10 top-6 flex h-5 w-5 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-cyan-500 text-white shadow-lg shadow-indigo-500/35 ring-4 ring-background">
+                <span
+                  className="absolute -left-6 sm:-left-10 top-6 flex h-5 w-5 sm:h-8 sm:w-8 items-center justify-center rounded-full liquid-accent-surface ring-4 ring-background"
+                  style={{ boxShadow: "var(--node-shadow)" }}
+                >
                   <Icon className="h-3 w-3 sm:h-4 sm:w-4" />
                 </span>
 
@@ -110,8 +114,8 @@ const ExperienceSection = () => {
                       </p>
                     </div>
 
-                    <span className="inline-flex items-center gap-1.5 w-fit px-3.5 py-1.5 rounded-full liquid-glass-pill text-xs font-semibold text-foreground/90">
-                      <Calendar className="h-3.5 w-3.5 text-primary" />
+                    <span className="inline-flex items-center gap-1.5 w-fit px-3.5 py-1.5 rounded-full liquid-glass-pill text-xs font-semibold text-heading/90">
+                      <Calendar className="h-3.5 w-3.5 text-accent-secondary" />
                       {item.duration}
                     </span>
                   </div>
@@ -122,7 +126,7 @@ const ExperienceSection = () => {
                         key={point}
                         className="flex items-start gap-2.5 text-sm sm:text-base text-muted-foreground leading-relaxed"
                       >
-                        <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-1" />
+                        <CheckCircle2 className="h-4 w-4 text-accent-secondary shrink-0 mt-1" />
                         <span>{point}</span>
                       </li>
                     ))}
@@ -132,7 +136,7 @@ const ExperienceSection = () => {
                     {item.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="px-3 py-1 text-xs font-medium rounded-full liquid-glass-pill text-foreground/90"
+                        className="px-3 py-1 text-xs font-medium rounded-full liquid-glass-pill text-heading/90 hover:border-primary/35"
                       >
                         {tech}
                       </span>

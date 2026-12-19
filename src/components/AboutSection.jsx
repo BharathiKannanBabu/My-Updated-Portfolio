@@ -21,6 +21,7 @@ const AnimatedCounter = ({ target, suffix = "" }) => {
 
   useEffect(() => {
     if (!isInView) return;
+
     let start = 0;
     const duration = 1100;
     const stepTime = 24;
@@ -29,6 +30,7 @@ const AnimatedCounter = ({ target, suffix = "" }) => {
 
     const timer = setInterval(() => {
       start += increment;
+
       if (start >= target) {
         setCount(target);
         clearInterval(timer);
@@ -91,7 +93,7 @@ const AboutSection = () => {
           className="text-center mb-14"
         >
           <span className="section-badge">Introduction</span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-heading">
             About <span className="liquid-text-gradient">Me</span>
           </h2>
         </motion.div>
@@ -108,35 +110,36 @@ const AboutSection = () => {
           >
             <div className="liquid-glass-card rounded-3xl p-6 sm:p-8 text-left space-y-5">
               <h3 className="text-2xl font-bold text-foreground">
-                Passionate Web &amp; Mobile App Developer
+                Passionate Web App Developer
               </h3>
 
+              {/* Updated About Content */}
               <p className="text-muted-foreground leading-relaxed">
-                I&apos;m a Full Stack Developer specializing in the MERN stack,
-                with{" "}
+                I'm a Full Stack Developer specializing in the MERN stack, with{" "}
                 <strong className="text-foreground font-semibold">
                   3+ years of hands-on experience
                 </strong>{" "}
                 building modern, scalable, and user-focused web applications. I
-                work extensively with React, Redux, JavaScript (ES6+), Node.js,
-                Express.js, and MongoDB to develop complete end-to-end
-                solutions. On the frontend, I build responsive and intuitive
-                interfaces with a strong focus on performance and user
-                experience. On the backend, I design and develop secure,
-                well-structured RESTful APIs, implementing authentication, data
-                validation, business logic, and efficient API integration.
+                work with React, Redux, JavaScript (ES6+), Node.js, Express.js,
+                and MongoDB to develop end-to-end solutions.
               </p>
 
               <p className="text-muted-foreground leading-relaxed">
-                I&apos;m comfortable working across the entire development
-                lifecycle, from designing database schemas and developing APIs
-                to testing, debugging, and deployment. I follow clean coding
-                practices, modular architecture, proper error handling, and
-                version control using Git and GitHub. I also have experience
-                with modern development and deployment tools such as Docker and
-                CI/CD workflows. I enjoy solving real-world problems, learning
-                new technologies, and continuously improving the quality,
-                performance, and reliability of the applications I build.
+                On the frontend, I create responsive and intuitive interfaces
+                focused on performance and user experience. On the backend, I
+                build secure, well-structured RESTful APIs with authentication,
+                data validation, business logic, and efficient API integration.
+              </p>
+
+              <p className="text-muted-foreground leading-relaxed">
+                I'm experienced across the development lifecycle, from database
+                schema design and API development to testing, debugging, and
+                deployment. I follow clean coding practices, modular
+                architecture, and proper error handling, using Git and GitHub
+                for version control. I also work with modern tools like Docker
+                and CI/CD workflows. I enjoy solving real-world problems,
+                exploring new technologies, and continuously improving
+                application quality, performance, and reliability.
               </p>
 
               <div className="flex flex-wrap gap-4 pt-2">
@@ -144,6 +147,7 @@ const AboutSection = () => {
                   <Send className="h-4 w-4" />
                   <span>Get In Touch</span>
                 </a>
+
                 <a
                   href={resume}
                   download="Bharathi_Kannan_MERN_Stack_Developer_Resume.pdf"
@@ -162,9 +166,10 @@ const AboutSection = () => {
                   key={stat.label}
                   className="liquid-glass-card rounded-2xl p-4 sm:p-5 text-center"
                 >
-                  <p className="text-2xl sm:text-3xl font-extrabold liquid-text-gradient">
+                  <p className="text-2xl sm:text-3xl font-extrabold liquid-text-gradient tabular-nums">
                     <AnimatedCounter target={stat.value} suffix={stat.suffix} />
                   </p>
+
                   <p className="text-xs sm:text-sm text-muted-foreground mt-1 font-medium">
                     {stat.label}
                   </p>
@@ -177,6 +182,7 @@ const AboutSection = () => {
           <div className="lg:col-span-5 space-y-5">
             {highlights.map((item, idx) => {
               const Icon = item.icon;
+
               return (
                 <motion.div
                   key={item.title}
@@ -187,13 +193,15 @@ const AboutSection = () => {
                   className="liquid-glass-card rounded-2xl p-5 text-left"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-primary border border-primary/20">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl icon-badge-primary">
                       <Icon className="h-5 w-5" />
                     </div>
+
                     <div>
                       <h4 className="font-semibold text-base text-foreground">
                         {item.title}
                       </h4>
+
                       <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
                         {item.description}
                       </p>
@@ -212,21 +220,25 @@ const AboutSection = () => {
               className="liquid-glass-card rounded-2xl p-5 text-left"
             >
               <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/15 text-cyan-500 border border-cyan-500/20">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl icon-badge-secondary">
                   <GraduationCap className="h-5 w-5" />
                 </div>
+
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h4 className="font-semibold text-base text-foreground">
+                    <h4 className="font-semibold text-base text-heading">
                       Education
                     </h4>
-                    <span className="text-xs font-medium px-2.5 py-0.5 rounded-full liquid-glass-pill text-primary">
+
+                    <span className="text-xs font-medium px-2.5 py-0.5 rounded-full liquid-glass-pill text-accent-secondary">
                       2018 – 2022
                     </span>
                   </div>
-                  <p className="text-sm font-medium text-foreground/90 mt-1">
+
+                  <p className="text-sm font-medium text-heading/90 mt-1">
                     B.E./B.Tech, Computer Science &amp; Engineering
                   </p>
+
                   <p className="text-xs text-muted-foreground mt-0.5">
                     Gnanamani College of Technology, Namakkal • CGPA: 7.61
                   </p>
@@ -243,21 +255,25 @@ const AboutSection = () => {
               className="liquid-glass-card rounded-2xl p-5 text-left"
             >
               <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-violet-500/15 text-violet-500 border border-violet-500/20">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl icon-badge-primary">
                   <Award className="h-5 w-5" />
                 </div>
+
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h4 className="font-semibold text-base text-foreground">
+                    <h4 className="font-semibold text-base text-heading">
                       Certification
                     </h4>
+
                     <span className="text-xs font-medium px-2.5 py-0.5 rounded-full liquid-glass-pill text-primary">
                       2023 – 2024
                     </span>
                   </div>
-                  <p className="text-sm font-medium text-foreground/90 mt-1">
+
+                  <p className="text-sm font-medium text-heading/90 mt-1">
                     Full Stack Web Development Program
                   </p>
+
                   <p className="text-xs text-muted-foreground mt-0.5">
                     Ekeeda Education, Mumbai • MERN Stack Specialization
                   </p>

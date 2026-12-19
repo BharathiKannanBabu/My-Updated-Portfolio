@@ -32,7 +32,7 @@ const ThemeToggle = ({ className }) => {
             transition={{ duration: 0.22, ease: "easeOut" }}
             className="flex items-center justify-center"
           >
-            <Sun className="h-4 w-4 text-amber-300" />
+            <Sun className="h-4 w-4 text-accent-secondary" />
           </motion.span>
         ) : (
           <motion.span
@@ -43,7 +43,7 @@ const ThemeToggle = ({ className }) => {
             transition={{ duration: 0.22, ease: "easeOut" }}
             className="flex items-center justify-center"
           >
-            <Moon className="h-4 w-4 text-indigo-600" />
+            <Moon className="h-4 w-4 text-primary" />
           </motion.span>
         )}
       </AnimatePresence>

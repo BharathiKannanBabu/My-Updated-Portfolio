@@ -1,96 +1,220 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --color-border: hsl(var(--border));
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-
-  --color-card: hsl(var(--card));
-  --color-input: hsl(var(--input));
+  --color-background: var(--bg-primary);
+  --color-secondary: var(--bg-secondary);
+  --color-primary: var(--accent-primary);
+  --color-primary-foreground: var(--btn-primary-fg);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-heading: var(--heading);
+  --color-foreground: var(--heading);
+  --color-body: var(--text);
+  --color-muted-foreground: var(--text);
+  --color-secondary-foreground: var(--heading);
+  --color-card: var(--bg-secondary);
+  --color-border: var(--border-color);
+  --color-input: var(--input-bg);
 
   --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
 }
 
 @layer base {
+  /* Midnight Pro Liquid Glass — Light Theme */
   :root {
-    --background: 220 33% 97%;
-    --foreground: 222 47% 11%;
-    --muted-foreground: 215 20% 42%;
+    --bg-primary: #F8FAFF;
+    --bg-secondary: #EEF2FF;
+    --accent-primary: #6366F1;
+    --accent-secondary: #0891B2;
+    --heading: #111827;
+    --text: #64748B;
 
-    --card: 0 0% 100%;
+    --border-color: rgba(99, 102, 241, 0.14);
+    --divider-color: rgba(17, 24, 39, 0.08);
 
-    --primary: 245 78% 58%;
-    --primary-foreground: 0 0% 100%;
+    /* Skill card icon well (Light) */
+    --skill-icon-bg: rgba(238, 242, 255, 0.78);
+    --skill-icon-border: rgba(99, 102, 241, 0.14);
+    --skill-card-glow: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.16) 0%, rgba(8, 145, 178, 0.08) 45%, transparent 75%);
 
-    --secondary: 220 26% 92%;
-    --secondary-foreground: 222 47% 18%;
+    /* Accent gradients & primary button tokens */
+    --gradient-accent: linear-gradient(135deg, #6366F1 0%, #0891B2 100%);
+    --timeline-gradient: linear-gradient(180deg, #6366F1 0%, #0891B2 72%, rgba(8, 145, 178, 0.16) 100%);
+    --btn-primary-bg: linear-gradient(135deg, #4F46E5 0%, #6366F1 55%, #0E7490 100%);
+    --btn-primary-fg: #FFFFFF;
+    --btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 20px -6px rgba(99, 102, 241, 0.42);
+    --btn-primary-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 12px 26px -6px rgba(99, 102, 241, 0.46), 0 4px 14px -4px rgba(8, 145, 178, 0.28);
 
-    --border: 220 25% 86%;
-    --input: 220 24% 85%;
+    /* Ambient glow tokens (Light) */
+    --glow-wash: radial-gradient(ellipse 80% 50% at 50% -18%, rgba(99, 102, 241, 0.13), transparent 72%);
+    --glow-primary: radial-gradient(circle, rgba(99, 102, 241, 0.26) 0%, rgba(129, 140, 248, 0.1) 52%, transparent 74%);
+    --glow-secondary: radial-gradient(circle, rgba(8, 145, 178, 0.2) 0%, rgba(34, 211, 238, 0.08) 54%, transparent 74%);
+    --glow-tertiary: radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, rgba(8, 145, 178, 0.08) 58%, transparent 76%);
+    --hero-frame-glow: linear-gradient(135deg, rgba(99, 102, 241, 0.22) 0%, rgba(8, 145, 178, 0.18) 100%);
+    --image-overlay: linear-gradient(180deg, rgba(17, 24, 39, 0.02) 0%, rgba(17, 24, 39, 0.16) 55%, rgba(17, 24, 39, 0.56) 100%);
+    --dot-color: rgba(17, 24, 39, 0.045);
 
-    /* Liquid Glass tokens (Light) */
-    --glass-bg: rgba(255, 255, 255, 0.66);
-    --glass-bg-elevated: rgba(255, 255, 255, 0.8);
-    --glass-bg-subtle: rgba(255, 255, 255, 0.45);
-    --glass-border: rgba(15, 23, 42, 0.09);
-    --glass-border-strong: rgba(99, 102, 241, 0.28);
-    --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.92), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
-    --glass-shadow: 0 12px 36px -10px rgba(15, 23, 42, 0.1), 0 4px 12px -2px rgba(99, 102, 241, 0.06);
-    --glass-shadow-hover: 0 22px 48px -12px rgba(79, 70, 229, 0.18), 0 8px 20px -4px rgba(15, 23, 42, 0.08);
-    --nav-active-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(238, 242, 255, 0.78) 55%, rgba(224, 242, 254, 0.78) 100%);
-    --nav-active-border: rgba(99, 102, 241, 0.24);
-    --nav-active-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.98), inset 0 -1px 0 0 rgba(99, 102, 241, 0.08), 0 4px 16px -2px rgba(99, 102, 241, 0.2);
+    /* Liquid Glass surfaces (Light) */
+    --glass-bg: rgba(255, 255, 255, 0.68);
+    --glass-bg-elevated: rgba(255, 255, 255, 0.84);
+    --glass-bg-subtle: rgba(238, 242, 255, 0.62);
+    --glass-border: rgba(99, 102, 241, 0.14);
+    --glass-border-strong: rgba(99, 102, 241, 0.34);
+    --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.92), inset 0 0 0 1px rgba(255, 255, 255, 0.52);
+    --glass-shadow: 0 10px 28px -12px rgba(17, 24, 39, 0.08), 0 2px 8px -2px rgba(99, 102, 241, 0.05);
+    --glass-shadow-hover: 0 16px 36px -12px rgba(99, 102, 241, 0.16), 0 6px 16px -4px rgba(8, 145, 178, 0.09);
+
+    /* Nav active pill (Light) */
+    --nav-active-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(238, 242, 255, 0.86) 60%, rgba(224, 242, 254, 0.78) 100%);
+    --nav-active-border: rgba(99, 102, 241, 0.28);
+    --nav-active-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.96), 0 4px 12px -4px rgba(99, 102, 241, 0.2);
+
+    /* Nav hover wash */
+    --nav-hover-bg: rgba(99, 102, 241, 0.07);
+
+    /* Form inputs (Light) */
+    --input-bg: rgba(255, 255, 255, 0.78);
+    --input-border: rgba(99, 102, 241, 0.16);
+    --input-focus-border: rgba(99, 102, 241, 0.55);
+    --input-focus-ring: rgba(99, 102, 241, 0.16);
+
+    /* Icon badge tints (Light) */
+    --icon-primary-bg: rgba(99, 102, 241, 0.1);
+    --icon-primary-border: rgba(99, 102, 241, 0.22);
+    --icon-secondary-bg: rgba(8, 145, 178, 0.1);
+    --icon-secondary-border: rgba(8, 145, 178, 0.22);
+
+    /* Status / active dot glow */
+    --accent-glow-dot: 0 0 8px rgba(99, 102, 241, 0.55);
+    --node-shadow: 0 6px 18px -4px rgba(99, 102, 241, 0.42);
+    --scrollbar-thumb: rgba(99, 102, 241, 0.3);
+    --scrollbar-thumb-hover: rgba(99, 102, 241, 0.5);
   }
 
+  /* Midnight Pro Liquid Glass — Dark Theme */
   .dark {
-    --background: 228 35% 5%;
-    --foreground: 214 32% 94%;
-    --muted-foreground: 215 20% 66%;
+    --bg-primary: #080D1A;
+    --bg-secondary: #10182B;
+    --accent-primary: #818CF8;
+    --accent-secondary: #22D3EE;
+    --heading: #F8FAFC;
+    --text: #A1A1AA;
 
-    --card: 228 30% 9%;
+    --border-color: rgba(148, 163, 184, 0.14);
+    --divider-color: rgba(248, 250, 252, 0.08);
 
-    --primary: 245 86% 70%;
-    --primary-foreground: 228 35% 6%;
+    /* Skill card icon well (Dark) */
+    --skill-icon-bg: rgba(8, 13, 26, 0.56);
+    --skill-icon-border: rgba(148, 163, 184, 0.14);
+    --skill-card-glow: radial-gradient(circle at 50% 0%, rgba(129, 140, 248, 0.2) 0%, rgba(34, 211, 238, 0.1) 45%, transparent 75%);
 
-    --secondary: 226 26% 14%;
-    --secondary-foreground: 214 32% 90%;
+    /* Accent gradients & primary button tokens */
+    --gradient-accent: linear-gradient(135deg, #818CF8 0%, #22D3EE 100%);
+    --timeline-gradient: linear-gradient(180deg, #818CF8 0%, #22D3EE 72%, rgba(34, 211, 238, 0.16) 100%);
+    --btn-primary-bg: linear-gradient(135deg, #818CF8 0%, #22D3EE 100%);
+    --btn-primary-fg: #080D1A;
+    --btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 8px 22px -6px rgba(129, 140, 248, 0.36);
+    --btn-primary-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.48), 0 12px 28px -6px rgba(34, 211, 238, 0.32), 0 6px 16px -4px rgba(129, 140, 248, 0.38);
 
-    --border: 225 24% 20%;
-    --input: 225 24% 22%;
+    /* Ambient glow tokens (Dark) */
+    --glow-wash: radial-gradient(ellipse 80% 50% at 50% -18%, rgba(129, 140, 248, 0.18), transparent 72%);
+    --glow-primary: radial-gradient(circle, rgba(129, 140, 248, 0.28) 0%, rgba(99, 102, 241, 0.11) 52%, transparent 74%);
+    --glow-secondary: radial-gradient(circle, rgba(34, 211, 238, 0.22) 0%, rgba(8, 145, 178, 0.08) 54%, transparent 74%);
+    --glow-tertiary: radial-gradient(circle, rgba(129, 140, 248, 0.18) 0%, rgba(34, 211, 238, 0.08) 58%, transparent 76%);
+    --hero-frame-glow: linear-gradient(135deg, rgba(129, 140, 248, 0.28) 0%, rgba(34, 211, 238, 0.22) 100%);
+    --image-overlay: linear-gradient(180deg, rgba(8, 13, 26, 0.04) 0%, rgba(8, 13, 26, 0.24) 55%, rgba(8, 13, 26, 0.72) 100%);
+    --dot-color: rgba(248, 250, 252, 0.055);
 
-    /* Liquid Glass tokens (Dark) */
-    --glass-bg: rgba(17, 21, 36, 0.56);
-    --glass-bg-elevated: rgba(24, 29, 49, 0.72);
-    --glass-bg-subtle: rgba(255, 255, 255, 0.04);
-    --glass-border: rgba(255, 255, 255, 0.12);
-    --glass-border-strong: rgba(139, 92, 246, 0.4);
-    --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
-    --glass-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.55), 0 4px 16px -4px rgba(15, 23, 42, 0.4);
-    --glass-shadow-hover: 0 24px 56px -12px rgba(124, 58, 237, 0.28), 0 8px 24px -4px rgba(0, 0, 0, 0.6);
-    --nav-active-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(139, 92, 246, 0.22) 52%, rgba(6, 182, 212, 0.16) 100%);
-    --nav-active-border: rgba(255, 255, 255, 0.3);
-    --nav-active-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.42), inset 0 -1px 0 0 rgba(255, 255, 255, 0.08), 0 4px 18px -2px rgba(99, 102, 241, 0.35);
+    /* Liquid Glass surfaces (Dark) */
+    --glass-bg: rgba(16, 24, 43, 0.62);
+    --glass-bg-elevated: rgba(16, 24, 43, 0.8);
+    --glass-bg-subtle: rgba(16, 24, 43, 0.46);
+    --glass-border: rgba(148, 163, 184, 0.14);
+    --glass-border-strong: rgba(129, 140, 248, 0.4);
+    --glass-highlight: inset 0 1px 0 0 rgba(248, 250, 252, 0.11), inset 0 0 0 1px rgba(129, 140, 248, 0.04);
+    --glass-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45), 0 2px 10px -2px rgba(8, 13, 26, 0.55);
+    --glass-shadow-hover: 0 18px 42px -12px rgba(129, 140, 248, 0.2), 0 6px 18px -4px rgba(34, 211, 238, 0.12);
+
+    /* Nav active pill (Dark) */
+    --nav-active-bg: linear-gradient(135deg, rgba(129, 140, 248, 0.2) 0%, rgba(34, 211, 238, 0.14) 100%);
+    --nav-active-border: rgba(129, 140, 248, 0.34);
+    --nav-active-shadow: inset 0 1px 0 0 rgba(248, 250, 252, 0.18), 0 4px 14px -4px rgba(129, 140, 248, 0.28);
+
+    /* Nav hover wash */
+    --nav-hover-bg: rgba(248, 250, 252, 0.06);
+
+    /* Form inputs (Dark) */
+    --input-bg: rgba(8, 13, 26, 0.56);
+    --input-border: rgba(148, 163, 184, 0.16);
+    --input-focus-border: rgba(129, 140, 248, 0.65);
+    --input-focus-ring: rgba(129, 140, 248, 0.22);
+
+    /* Icon badge tints (Dark) */
+    --icon-primary-bg: rgba(129, 140, 248, 0.12);
+    --icon-primary-border: rgba(129, 140, 248, 0.26);
+    --icon-secondary-bg: rgba(34, 211, 238, 0.12);
+    --icon-secondary-border: rgba(34, 211, 238, 0.26);
+
+    /* Status / active dot glow */
+    --accent-glow-dot: 0 0 8px rgba(34, 211, 238, 0.65);
+    --node-shadow: 0 6px 20px -4px rgba(129, 140, 248, 0.4);
+    --scrollbar-thumb: rgba(129, 140, 248, 0.32);
+    --scrollbar-thumb-hover: rgba(34, 211, 238, 0.5);
   }
 
   * {
-    @apply border-border;
+    border-color: var(--border-color);
   }
 
   html {
     @apply scroll-smooth;
     font-family: var(--font-sans);
+    background-color: var(--bg-primary);
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
-    @apply bg-background text-foreground antialiased transition-colors duration-500 selection:bg-primary/25 selection:text-foreground;
+    background-color: var(--bg-primary);
+    color: var(--text);
+    @apply antialiased transition-colors duration-300;
     font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--heading);
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--accent-primary) 26%, transparent);
+    color: var(--heading);
+  }
+
+  /* Minimal custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
   }
 }
 
@@ -113,32 +237,33 @@
   }
 }
 
-/* Apple Liquid Glass Surfaces */
+/* Midnight Pro Liquid Glass Surfaces */
 @utility liquid-glass {
   background: var(--glass-bg);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-highlight), var(--glass-shadow);
 }
 
 @utility liquid-glass-elevated {
   background: var(--glass-bg-elevated);
-  backdrop-filter: blur(28px) saturate(190%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-highlight), var(--glass-shadow);
 }
 
 @utility liquid-glass-card {
   background: var(--glass-bg);
-  backdrop-filter: blur(22px) saturate(175%);
-  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-highlight), var(--glass-shadow);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.35s ease;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease,
+              background-color 0.3s ease;
 
   &:hover {
     border-color: var(--glass-border-strong);
@@ -148,33 +273,75 @@
 
 @utility liquid-glass-pill {
   background: var(--glass-bg-subtle);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
   border: 1px solid var(--glass-border);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+@utility liquid-input {
+  background: var(--input-bg);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--input-border);
+  color: var(--heading);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+
+  &::placeholder {
+    color: color-mix(in srgb, var(--text) 72%, transparent);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--input-focus-border);
+    box-shadow: 0 0 0 3px var(--input-focus-ring);
+  }
+}
+
+@utility liquid-input-error {
+  border-color: rgba(244, 63, 94, 0.72);
+
+  &:focus {
+    border-color: rgba(244, 63, 94, 0.9);
+    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.18);
+  }
 }
 
 @utility liquid-nav-active {
   background: var(--nav-active-bg);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
   border: 1px solid var(--nav-active-border);
   box-shadow: var(--nav-active-shadow);
 }
 
 @utility liquid-text-gradient {
   @apply bg-clip-text text-transparent;
-  background-image: linear-gradient(135deg, #6366f1 0%, #a855f7 48%, #06b6d4 100%);
+  background-image: var(--gradient-accent);
+}
+
+@utility liquid-accent-surface {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  box-shadow: var(--btn-primary-shadow);
+}
+
+@utility liquid-skill-icon-well {
+  background: var(--skill-icon-bg);
+  border: 1px solid var(--skill-icon-border);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
 }
 
 @utility liquid-btn-primary {
-  @apply relative inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold text-white overflow-hidden transition-all duration-300 cursor-pointer;
-  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #06b6d4 100%);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 10px 26px -6px rgba(99, 102, 241, 0.5);
+  @apply relative inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold overflow-hidden transition-all duration-300 cursor-pointer;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  box-shadow: var(--btn-primary-shadow);
 
   &:hover {
-    transform: translateY(-2px) scale(1.02);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 16px 32px -6px rgba(139, 92, 246, 0.6);
+    transform: translateY(-2px);
+    box-shadow: var(--btn-primary-shadow-hover);
   }
 
   &:active {
@@ -183,17 +350,18 @@
 }
 
 @utility liquid-btn-glass {
-  @apply relative inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold text-foreground transition-all duration-300 cursor-pointer;
+  @apply relative inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold transition-all duration-300 cursor-pointer;
+  color: var(--heading);
   background: var(--glass-bg);
-  backdrop-filter: blur(18px) saturate(170%);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
   border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-highlight), 0 6px 20px -6px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
 
   &:hover {
     border-color: var(--glass-border-strong);
     transform: translateY(-2px);
-    box-shadow: var(--glass-highlight), 0 12px 28px -6px rgba(99, 102, 241, 0.22);
+    box-shadow: var(--glass-highlight), var(--glass-shadow-hover);
   }
 
   &:active {
@@ -201,13 +369,26 @@
   }
 }
 
+@utility icon-badge-primary {
+  background: var(--icon-primary-bg);
+  border: 1px solid var(--icon-primary-border);
+  color: var(--accent-primary);
+}
+
+@utility icon-badge-secondary {
+  background: var(--icon-secondary-bg);
+  border: 1px solid var(--icon-secondary-border);
+  color: var(--accent-secondary);
+}
+
 @utility section-badge {
-  @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-primary mb-4;
+  @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-4;
+  color: var(--accent-primary);
   background: var(--glass-bg-subtle);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 #root {

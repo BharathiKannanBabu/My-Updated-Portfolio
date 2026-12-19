@@ -152,7 +152,7 @@ const Navbar = () => {
             transition={{ duration: 0.2 }}
             onClick={() => setIsMenuOpen(false)}
             aria-hidden="true"
-            className="fixed inset-0 bg-black/25 dark:bg-black/45 backdrop-blur-[2px] md:hidden pointer-events-auto"
+            className="fixed inset-0 bg-[#080D1A]/30 dark:bg-[#080D1A]/55 backdrop-blur-[3px] md:hidden pointer-events-auto"
           />
         )}
       </AnimatePresence>
@@ -177,10 +177,10 @@ const Navbar = () => {
           whileTap={{ scale: 0.98 }}
           className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full pr-2"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-500 text-xs font-bold text-white shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform duration-200">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full liquid-accent-surface text-xs font-bold group-hover:scale-105 transition-transform duration-200">
             BK
           </span>
-          <span className="text-sm sm:text-base font-bold tracking-tight text-foreground">
+          <span className="text-sm sm:text-base font-bold tracking-tight text-heading">
             Bharathi <span className="liquid-text-gradient">Kannan</span>
           </span>
         </motion.a>
@@ -201,8 +201,8 @@ const Navbar = () => {
                   "relative isolate px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors duration-200",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                   isActive
-                    ? "text-foreground"
-                    : "text-muted-foreground hover:text-foreground hover:bg-foreground/[0.05] dark:hover:bg-white/[0.06]"
+                    ? "text-heading"
+                    : "text-body hover:text-heading hover:bg-[var(--nav-hover-bg)]"
                 )}
               >
                 {isActive && (
@@ -293,13 +293,16 @@ const Navbar = () => {
                     className={cn(
                       "px-4 py-3 rounded-2xl text-base font-medium transition-colors duration-200 flex items-center justify-between",
                       isActive
-                        ? "liquid-nav-active text-foreground"
-                        : "text-muted-foreground hover:text-foreground hover:bg-foreground/5"
+                        ? "liquid-nav-active text-heading"
+                        : "text-body hover:text-heading hover:bg-[var(--nav-hover-bg)]"
                     )}
                   >
                     <span>{item.name}</span>
                     {isActive && (
-                      <span className="h-2 w-2 rounded-full bg-primary shadow-[0_0_8px_rgba(99,102,241,0.7)]" />
+                      <span
+                        className="h-2 w-2 rounded-full bg-accent-secondary"
+                        style={{ boxShadow: "var(--accent-glow-dot)" }}
+                      />
                     )}
                   </motion.a>
                 );
