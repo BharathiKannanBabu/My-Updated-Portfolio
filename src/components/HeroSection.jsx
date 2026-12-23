@@ -71,7 +71,7 @@ const HeroSection = () => {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-secondary" />
               </span>
               <span>
-                Full Stack &amp; MERN Stack Developer • 3+ Years Experience
+                Full Stack &amp; MERN Stack Developer • 2+ Years Experience
               </span>
             </motion.div>
 
@@ -133,12 +133,10 @@ const HeroSection = () => {
                 Full Stack Developer
               </strong>{" "}
               specializing in the{" "}
-              <strong className="text-heading font-semibold">
-                MERN stack
-              </strong>{" "}
+              <strong className="text-heading font-semibold">MERN stack</strong>{" "}
               — MongoDB, Express.js, React, and Node.js. With{" "}
               <strong className="text-heading font-semibold">
-                3+ years of hands-on experience
+                2+ years of hands-on experience
               </strong>
               , I build modern, scalable web applications with responsive user
               interfaces, robust REST APIs, secure authentication, and efficient

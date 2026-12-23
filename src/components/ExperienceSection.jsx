@@ -6,7 +6,7 @@ const experiences = [
     id: 1,
     role: "Full Stack Developer",
     company: "Competition Team Technology (India) Pvt Ltd (Foxconn)",
-    duration: "Oct 2023 – Present",
+    duration: "Oct 2024 – Present",
     type: "work",
     responsibilities: [
       "Developed scalable full-stack web applications using MongoDB, Express.js, React.js, and Node.js.",
@@ -66,7 +66,8 @@ const ExperienceSection = () => {
         >
           <span className="section-badge">Career Journey</span>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-heading">
-            Professional <span className="liquid-text-gradient">Experience</span>
+            Professional{" "}
+            <span className="liquid-text-gradient">Experience</span>
           </h2>
           <p className="text-muted-foreground mt-3 max-w-xl mx-auto text-sm sm:text-base">
             My professional timeline building production web applications and

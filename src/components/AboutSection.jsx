@@ -117,7 +117,7 @@ const AboutSection = () => {
               <p className="text-muted-foreground leading-relaxed">
                 I'm a Full Stack Developer specializing in the MERN stack, with{" "}
                 <strong className="text-foreground font-semibold">
-                  3+ years of hands-on experience
+                  2+ years of hands-on experience
                 </strong>{" "}
                 building modern, scalable, and user-focused web applications. I
                 work with React, Redux, JavaScript (ES6+), Node.js, Express.js,
